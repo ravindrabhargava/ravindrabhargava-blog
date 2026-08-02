@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://ravindrabhargava.com/sitemap.xml",
-    host: "https://ravindrabhargava.com",
+    sitemap: "https://ravindrabhargava.dev/sitemap.xml",
+    host: "https://ravindrabhargava.dev",
   };
 }

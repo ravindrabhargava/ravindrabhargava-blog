@@ -18,7 +18,7 @@ const siteDescription =
   "Ravindra Bhargava writes about AI infrastructure, NVIDIA H100 and A100 GPU workloads on Kubernetes, cloud-native platforms, MCP servers, and automation.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ravindrabhargava.com"),
+  metadataBase: new URL("https://ravindrabhargava.dev"),
   title: {
     default: "Ravindra Bhargava | AI Infrastructure & Platform Engineering",
     template: "%s | Ravindra Bhargava",

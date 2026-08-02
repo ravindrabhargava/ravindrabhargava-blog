@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 
+import { getAllArticles } from "@/lib/articles";
 import cncfSpeakingPhoto from "../public/images/ravindra-bhargava-cncf-speaking.jpg";
 import ScrollEffects from "./scroll-effects";
 
@@ -36,7 +38,7 @@ const focusAreas = [
   },
 ];
 
-const writingTopics = [
+const futureWritingTopics = [
   {
     category: "Platform engineering",
     title: "Designing platforms that developers actually want to use",
@@ -84,6 +86,24 @@ function ArrowIcon() {
 }
 
 export default function Home() {
+  const articlePreviews = getAllArticles().map((article) => ({
+    category: article.category,
+    title: article.title,
+    description: article.description,
+    href: `/writing/${article.slug}`,
+    label: article.published ? "Read article" : "Draft preview",
+  }));
+  const writingTopics: Array<{
+    category: string;
+    title: string;
+    description: string;
+    label: string;
+    href?: string;
+  }> = [
+    ...articlePreviews,
+    ...futureWritingTopics.map((topic) => ({ ...topic, label: "Topic preview" })),
+  ].slice(0, 3);
+
   return (
     <>
       <ScrollEffects />
@@ -156,14 +176,31 @@ export default function Home() {
             </p>
           </div>
           <div className="topic-grid">
-            {writingTopics.map((topic) => (
-              <article className="topic-card" data-reveal key={topic.title}>
-                <p className="topic-category">{topic.category}</p>
-                <h3>{topic.title}</h3>
-                <p>{topic.description}</p>
-                <span className="coming-soon">Topic preview</span>
-              </article>
-            ))}
+            {writingTopics.map((topic) => {
+              const cardContent = (
+                <>
+                  <p className="topic-category">{topic.category}</p>
+                  <h3>{topic.title}</h3>
+                  <p>{topic.description}</p>
+                  <span className="coming-soon">{topic.label}</span>
+                </>
+              );
+
+              return topic.href ? (
+                <Link
+                  className="topic-card"
+                  data-reveal
+                  href={topic.href}
+                  key={topic.title}
+                >
+                  {cardContent}
+                </Link>
+              ) : (
+                <article className="topic-card" data-reveal key={topic.title}>
+                  {cardContent}
+                </article>
+              );
+            })}
           </div>
         </section>
 

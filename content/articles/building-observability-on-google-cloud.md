@@ -12,7 +12,7 @@ tags:
 published: true
 ---
 
-Modern applications rarely fail in simple, isolated ways. A slow request may cross several services, depend on a shared platform, and degrade long before a conventional health check turns red. Logs can explain an individual event, metrics can show a trend, and traces can reveal a request path—but each signal is incomplete on its own.
+Modern applications rarely fail in simple, isolated ways. A slow request may cross several services, depend on a shared platform, and degrade long before a conventional health check turns red. Logs can explain an individual event, metrics can show a trend, and traces can reveal a request path, but each signal is incomplete on its own.
 
 I recently worked on an observability platform for large-scale applications running across Google Cloud Run and Google Kubernetes Engine (GKE). The goal was not simply to install dashboards. It was to create a dependable telemetry system that helped engineering teams understand behavior, detect risk earlier, and reduce the time required to move from a symptom to a cause.
 
@@ -31,7 +31,7 @@ The core requirements were to:
 - detect anomalies and reliability risks early; and
 - help engineers correlate signals during troubleshooting.
 
-The scale of the applications made efficiency part of the design. Telemetry is production data: it consumes CPU, memory, network bandwidth, and storage. A solution that collects everything without controlling cardinality, retention, or sampling will eventually become expensive—or unreliable precisely when it is needed most.
+The scale of the applications made efficiency part of the design. Telemetry is production data: it consumes CPU, memory, network bandwidth, and storage. A solution that collects everything without controlling cardinality, retention, or sampling will eventually become expensive or unreliable precisely when it is needed most.
 
 ## Design principles
 
@@ -47,7 +47,7 @@ Applications should describe what happened. Collectors and platform configuratio
 
 ### Design around questions and service objectives
 
-A dashboard is useful only when it helps answer a real operational question. The most valuable views start with service-level objectives (SLOs), user journeys, latency, traffic, errors, and saturation—not with every metric a library happens to expose.
+A dashboard is useful only when it helps answer a real operational question. The most valuable views start with service-level objectives (SLOs), user journeys, latency, traffic, errors, and saturation, not with every metric a library happens to expose.
 
 ### Treat the telemetry pipeline as a production service
 
@@ -166,4 +166,4 @@ The most important result of this project was not a particular dashboard or tool
 
 OpenTelemetry created a consistent instrumentation layer. Prometheus and Grafana provided powerful metrics analysis and visualization. Google Cloud's operations services added native platform context and appropriate backends for additional signals. Together, they formed an architecture that could evolve without requiring every application team to reinvent observability.
 
-For engineering leaders building a similar platform, I would start with service objectives and diagnostic workflows, establish telemetry standards early, and treat cost and reliability as first-class requirements. The tools matter—but the operating model determines whether observability becomes a collection of dashboards or a durable engineering capability.
+For engineering leaders building a similar platform, I would start with service objectives and diagnostic workflows, establish telemetry standards early, and treat cost and reliability as first-class requirements. The tools matter, but the operating model determines whether observability becomes a collection of dashboards or a durable engineering capability.

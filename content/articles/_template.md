@@ -27,7 +27,7 @@ Add practical examples, commands, configuration, diagrams, or code blocks.
 Example code or architecture flow
 ```
 
-## What worked—and what I would change
+## What worked and what I would change
 
 Share honest lessons and decisions that would help another engineer.
 

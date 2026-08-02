@@ -15,6 +15,7 @@
 
 ## Editorial checklist
 
+- Do not use em dashes. Rewrite the sentence with commas, periods, or conjunctions
 - Remove employer-confidential names, data, endpoints, screenshots, and metrics
 - Explain the problem, constraints, decisions, tradeoffs, and outcomes
 - Define acronyms on first use

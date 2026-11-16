@@ -15,12 +15,12 @@ const geistMono = Geist_Mono({
 });
 
 const siteDescription =
-  "Ravindra Bhargava writes about AI infrastructure, NVIDIA H100 and A100 GPU workloads on Kubernetes, cloud-native platforms, MCP servers, and automation.";
+  "Ravindra Bhargava is a cloud-native platform engineering and DevSecOps leader working across Kubernetes, secure automation, distributed systems, and AI infrastructure.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ravindrabhargava.dev"),
   title: {
-    default: "Ravindra Bhargava | AI Infrastructure & Platform Engineering",
+    default: "Ravindra Bhargava | Cloud-Native Platform Engineering",
     template: "%s | Ravindra Bhargava",
   },
   description: siteDescription,
@@ -50,12 +50,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "Ravindra Bhargava",
-    title: "Ravindra Bhargava | AI Infrastructure & Platform Engineering",
+    title: "Ravindra Bhargava | Cloud-Native Platform Engineering",
     description: siteDescription,
   },
   twitter: {
     card: "summary",
-    title: "Ravindra Bhargava | AI Infrastructure & Platform Engineering",
+    title: "Ravindra Bhargava | Cloud-Native Platform Engineering",
     description: siteDescription,
   },
   robots: {
@@ -70,7 +70,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body>{children}</body>
     </html>
   );

@@ -16,6 +16,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: "https://ravindrabhargava.dev/contributions",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: "https://ravindrabhargava.dev/judging",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: "https://ravindrabhargava.dev/tech-articles",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     ...articles,
   ];
 }

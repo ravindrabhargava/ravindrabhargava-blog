@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+
+import CaseStudy from "../_components/case-study";
+import SiteFooter from "../_components/site-footer";
+import SiteHeader from "../_components/site-header";
+import ScrollEffects from "../scroll-effects";
+
+export const metadata: Metadata = { title: "Technical Contributions", description: "Evidence-backed engineering case studies and open-source technical contributions by Ravindra Bhargava.", alternates: { canonical: "/contributions" } };
+
+export default function ContributionsPage() {
+  return <><ScrollEffects /><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader /><main id="main-content" className="detail-main">
+    <header className="detail-hero container"><p className="eyebrow"><span aria-hidden="true" />Technical contributions</p><h1>Engineering work,<br /><em>with the evidence attached.</em></h1><p>Selected public projects are documented with the problem, individual contribution, implementation approach, impact, and current evidence status. Confidential employer systems and internal metrics are intentionally excluded.</p></header>
+    <section className="container case-study-list" aria-label="Technical contribution case studies">
+      <CaseStudy id="hackathon-automation" title="AI Hackathon Operations Automation" year="2026" status="Partially verified" problem={<>Organizers needed to translate changing registrations into consistent team onboarding and GitHub repository provisioning while retaining an auditable record of decisions.</>} contribution={<>Contributed Python-based automation for registration and onboarding workflows, including repository provisioning and operational controls for exception handling.</>} technologies={["Python", "GitHub API", "Generative AI", "Automation workflows"]} approach={<>A policy-aware workflow separated approved registration input, planned operations, remote resource actions, and durable local records so that ambiguous or exceptional outcomes could be reviewed.</>} impact={<>Local operational records contain 27 verified repository bindings across 25 teams. Organizers reported approximately 60% less manual operational effort; that estimate has not been independently audited and is not presented as a measured research result.</>} recognition={<>Used for a community AI hackathon. Broader adoption, awards, and independent performance validation are not claimed.</>} />
+      <CaseStudy id="devsecops" title="Open-Source DevSecOps Vulnerability Triage" year="2026" status="In progress" problem={<>Container scan findings from different tools can be difficult to reconcile and may not clearly distinguish base-image vulnerabilities from application dependency issues.</>} contribution={<>Developed an initial Python tool that classifies and reconciles JFrog Xray and Wiz findings into a developer-focused Markdown report. COPA-related contribution work remains unfinished.</>} technologies={["Python", "JFrog Xray", "Wiz", "CVE data", "Markdown"]} approach={<>The current implementation normalizes tool outputs, classifies affected components, groups findings by CVE and classification, and preserves tool-specific reachability context.</>} impact={<>No independently verified adoption or production impact is claimed. The work is published as an early implementation for review and iteration.</>} recognition={<>In progress. No merged pull request, external adoption, or project endorsement is claimed.</>} links={[{ label: "Vulnerability triage repository", href: "https://github.com/ravindrabhargava/vulnerability-managment" }]} />
+    </section>
+  </main><SiteFooter /></>;
+}

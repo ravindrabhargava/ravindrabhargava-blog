@@ -16,13 +16,13 @@ const focusAreas = [
 
 const portfolioLinks = [
   { title: "Technical Contributions", href: "/contributions", note: "Public engineering case studies" },
-  { title: "Speaking", href: "#speaking", note: "Conference talks and technical sessions" },
+  { title: "Speaking", href: "/speaking", note: "Conference talks and technical sessions" },
   { title: "Judging & Peer Review", href: "/judging", note: "Scholarly and community review" },
-  { title: "Research & Publications", href: "#research", note: "Evidence-led technical inquiry" },
-  { title: "Recognition", href: "#recognition", note: "Professional standing and service" },
-  { title: "Community & Mentorship", href: "#community", note: "Mentoring future technologists" },
+  { title: "Research & Publications", href: "/research", note: "Evidence-led technical inquiry" },
+  { title: "Recognition", href: "/recognition", note: "Professional standing and service" },
+  { title: "Community & Mentorship", href: "/community", note: "Mentoring future technologists" },
   { title: "Tech Articles", href: "/tech-articles", note: "Field notes on engineering practice" },
-  { title: "Media & Interviews", href: "#media", note: "Public conversations and commentary" },
+  { title: "Media & Interviews", href: "/media", note: "Public conversations and commentary" },
 ];
 
 export default function Home() {

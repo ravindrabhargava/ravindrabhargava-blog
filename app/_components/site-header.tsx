@@ -2,13 +2,14 @@ import Link from "next/link";
 
 const navigation = [
   { label: "Contributions", href: "/contributions" },
-  { label: "Speaking", href: "/#speaking" },
+  { label: "Speaking", href: "/speaking" },
   { label: "Peer Review", href: "/judging" },
-  { label: "Research", href: "/#research" },
-  { label: "Recognition", href: "/#recognition" },
-  { label: "Community", href: "/#community" },
+  { label: "Research", href: "/research" },
+  { label: "Recognition", href: "/recognition" },
+  { label: "Community", href: "/community" },
   { label: "Tech Articles", href: "/tech-articles" },
-  { label: "Media", href: "/#media" },
+  { label: "Media", href: "/media" },
+  { label: "Media Kit", href: "/media-kit" },
 ];
 
 export default function SiteHeader() {

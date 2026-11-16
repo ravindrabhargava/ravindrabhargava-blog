@@ -31,6 +31,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: "https://ravindrabhargava.dev/speaking",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: "https://ravindrabhargava.dev/research",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: "https://ravindrabhargava.dev/recognition",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: "https://ravindrabhargava.dev/community",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: "https://ravindrabhargava.dev/media",
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: "https://ravindrabhargava.dev/media-kit",
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
     ...articles,
   ];
 }

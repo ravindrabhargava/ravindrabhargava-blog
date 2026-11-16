@@ -56,6 +56,19 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     day: "numeric",
     timeZone: "UTC",
   }).format(new Date(`${article.date}T00:00:00Z`));
+  const articleStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.description,
+    datePublished: article.date,
+    author: {
+      "@type": "Person",
+      name: "Ravindra Bhargava",
+      url: "https://ravindrabhargava.dev",
+    },
+    mainEntityOfPage: `https://ravindrabhargava.dev/writing/${article.slug}`,
+  };
 
   return (
     <>
@@ -100,6 +113,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           </footer>
         </article>
       </main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleStructuredData) }}
+      />
     </>
   );
 }

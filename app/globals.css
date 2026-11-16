@@ -100,8 +100,8 @@ nav {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: clamp(0.7rem, 1.4vw, 1.35rem);
-  font-size: 0.68rem;
+  gap: clamp(0.55rem, 1vw, 1rem);
+  font-size: 0.61rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -1118,6 +1118,190 @@ footer {
   transform: translate(4px, -4px);
 }
 
+.feature-photo-section {
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.feature-photo-section img {
+  width: 100%;
+  height: auto;
+  max-height: 660px;
+  object-fit: cover;
+  object-position: center 35%;
+  filter: saturate(0.82) contrast(1.04);
+}
+
+.feature-photo-section > p {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.profile-entry-list {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+}
+
+.profile-entry {
+  padding: clamp(2rem, 5vw, 4rem);
+  background: var(--background);
+}
+
+.profile-entry > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.profile-entry h3 {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.7rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  margin: 2rem 0;
+  padding: 1rem 0;
+  border-block: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.entry-copy {
+  max-width: 800px;
+  color: var(--muted);
+}
+
+.entry-copy p {
+  margin: 0;
+}
+
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin: 0 0 2.5rem;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.interest-grid li {
+  min-height: 110px;
+  padding: 1.5rem 2rem 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  line-height: 1.2;
+}
+
+.interest-grid li:nth-child(even) {
+  padding-left: 2rem;
+  border-left: 1px solid var(--line);
+}
+
+.section-note {
+  max-width: 760px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.empty-state,
+.profile-links,
+.inquiry {
+  max-width: 900px;
+}
+
+.empty-state h2,
+.profile-links h2,
+.inquiry h2 {
+  margin: 1.5rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.empty-state > p:not(.section-label),
+.profile-links > p:not(.section-label),
+.inquiry > p:not(.section-label) {
+  max-width: 760px;
+  color: var(--muted);
+}
+
+.bio-grid,
+.media-kit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(3rem, 8vw, 8rem);
+}
+
+.bio-grid article > p:last-child {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.clean-list {
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.clean-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.clean-list.numbered {
+  counter-reset: topics;
+}
+
+.clean-list.numbered li {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  counter-increment: topics;
+}
+
+.clean-list.numbered li::before {
+  color: var(--accent);
+  content: counter(topics, decimal-leading-zero);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.media-kit-links > div {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.media-kit-links a {
+  padding: 1.5rem 2rem 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.media-kit-links a:nth-child(even) {
+  padding-left: 2rem;
+  border-left: 1px solid var(--line);
+}
+
 @media (max-width: 780px) {
   .container {
     width: min(100% - 2rem, 1160px);
@@ -1183,7 +1367,11 @@ footer {
   .portfolio-grid,
   .profile-sections,
   .case-study-grid,
-  .review-grid {
+  .review-grid,
+  .interest-grid,
+  .bio-grid,
+  .media-kit-grid,
+  .media-kit-links > div {
     grid-template-columns: 1fr;
   }
 
@@ -1206,6 +1394,16 @@ footer {
 
   .article-index-heading {
     grid-template-columns: 1fr;
+  }
+
+  .interest-grid li:nth-child(even),
+  .media-kit-links a:nth-child(even) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .profile-entry > header {
+    flex-direction: column;
   }
 
   .topic-card {

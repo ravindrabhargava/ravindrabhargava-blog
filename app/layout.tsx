@@ -17,6 +17,24 @@ const geistMono = Geist_Mono({
 const siteDescription =
   "Ravindra Bhargava is a cloud-native platform engineering and DevSecOps leader working across Kubernetes, secure automation, distributed systems, and AI infrastructure.";
 
+const personStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Ravindra Bhargava",
+  url: "https://ravindrabhargava.dev",
+  jobTitle: "Lead DevSecOps / Tech Lead",
+  description: siteDescription,
+  memberOf: { "@type": "Organization", name: "IEEE" },
+  sameAs: ["https://github.com/ravindrabhargava"],
+  knowsAbout: [
+    "Cloud-native platform engineering",
+    "Kubernetes",
+    "DevSecOps",
+    "Distributed systems",
+    "AI infrastructure",
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://ravindrabhargava.dev"),
   title: {
@@ -76,7 +94,13 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personStructuredData) }}
+        />
+      </body>
     </html>
   );
 }

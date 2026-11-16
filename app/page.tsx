@@ -3,280 +3,77 @@ import Link from "next/link";
 
 import { getAllArticles } from "@/lib/articles";
 import cncfSpeakingPhoto from "../public/images/ravindra-bhargava-cncf-speaking.jpg";
+import SiteFooter from "./_components/site-footer";
+import SiteHeader from "./_components/site-header";
 import ScrollEffects from "./scroll-effects";
 
 const focusAreas = [
-  {
-    number: "01",
-    title: "Kubernetes & platform engineering",
-    description:
-      "Designing paved roads that help teams ship reliably across cloud-native environments.",
-  },
-  {
-    number: "02",
-    title: "DevSecOps & software supply chains",
-    description:
-      "Building security into delivery systems, from source and dependencies to runtime.",
-  },
-  {
-    number: "03",
-    title: "AI infrastructure & GPU platforms",
-    description:
-      "Building Kubernetes platforms to schedule, scale, and operate NVIDIA H100 and A100 GPU workloads.",
-  },
-  {
-    number: "04",
-    title: "Multi-cloud & infrastructure as code",
-    description:
-      "Applying reusable infrastructure patterns across GCP, AWS, and Azure.",
-  },
-  {
-    number: "05",
-    title: "Reliability, observability & cost",
-    description:
-      "Making systems easier to understand, operate, and optimize over their full lifecycle.",
-  },
+  ["01", "Kubernetes & platform engineering", "Reliable paved roads for cloud-native delivery."],
+  ["02", "DevSecOps & software supply chains", "Security designed into delivery systems, dependencies, and runtime."],
+  ["03", "AI infrastructure", "Kubernetes platforms for scheduling and operating modern AI workloads."],
+  ["04", "Distributed systems & automation", "Practical systems that make complex operations auditable and repeatable."],
 ];
 
-const futureWritingTopics = [
-  {
-    category: "Platform engineering",
-    title: "Designing platforms that developers actually want to use",
-    description:
-      "Principles for treating internal platforms as products, with clear interfaces and sensible defaults.",
-  },
-  {
-    category: "AI infrastructure",
-    title: "Operating NVIDIA H100 and A100 workloads on Kubernetes",
-    description:
-      "Practical considerations for GPU scheduling, observability, capacity, reliability, and cost in shared clusters.",
-  },
-  {
-    category: "AI automation",
-    title: "Building MCP servers for practical automation",
-    description:
-      "Patterns for connecting AI systems to tools and data through secure, reliable MCP servers.",
-  },
+const portfolioLinks = [
+  { title: "Technical Contributions", href: "/contributions", note: "Public engineering case studies" },
+  { title: "Speaking", href: "#speaking", note: "Conference talks and technical sessions" },
+  { title: "Judging & Peer Review", href: "/judging", note: "Scholarly and community review" },
+  { title: "Research & Publications", href: "#research", note: "Evidence-led technical inquiry" },
+  { title: "Recognition", href: "#recognition", note: "Professional standing and service" },
+  { title: "Community & Mentorship", href: "#community", note: "Mentoring future technologists" },
+  { title: "Tech Articles", href: "/tech-articles", note: "Field notes on engineering practice" },
+  { title: "Media & Interviews", href: "#media", note: "Public conversations and commentary" },
 ];
-
-const communityItems = [
-  {
-    type: "Speaking",
-    title: "CNCF lightning talk",
-    description: "OpenTelemetry and GitOps",
-  },
-  {
-    type: "Mentoring",
-    title: "AI4ALL Ignite mentor",
-    description: "Supporting the next generation of AI practitioners",
-  },
-  {
-    type: "Community",
-    title: "Technology and AI awards judge",
-    description: "Reviewing and recognizing thoughtful technical work",
-  },
-];
-
-function ArrowIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 16 16">
-      <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
-    </svg>
-  );
-}
 
 export default function Home() {
-  const articlePreviews = getAllArticles().map((article) => ({
-    category: article.category,
-    title: article.title,
-    description: article.description,
-    href: `/writing/${article.slug}`,
-    label: article.published ? "Read article" : "Draft preview",
-  }));
-  const writingTopics: Array<{
-    category: string;
-    title: string;
-    description: string;
-    label: string;
-    href?: string;
-  }> = [
-    ...articlePreviews,
-    ...futureWritingTopics.map((topic) => ({ ...topic, label: "Topic preview" })),
-  ].slice(0, 3);
-
+  const articles = getAllArticles().slice(0, 3);
   return (
     <>
       <ScrollEffects />
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
-
-      <header className="site-header">
-        <div className="container header-inner">
-          <a className="wordmark" href="#top" aria-label="Ravindra Bhargava, home">
-            Ravindra Bhargava
-          </a>
-          <nav aria-label="Primary navigation">
-            <a href="#writing">Writing</a>
-            <a href="#speaking">Speaking</a>
-            <a href="#about">About</a>
-          </nav>
-        </div>
-      </header>
-
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <SiteHeader />
       <main id="main-content">
-        <section className="hero container" id="top" aria-labelledby="hero-title">
-          <div className="eyebrow">
-            <span aria-hidden="true" />
-            AI infrastructure &amp; platform engineering
+        <section className="hero profile-hero container" id="top" aria-labelledby="hero-title">
+          <div className="eyebrow"><span aria-hidden="true" />Cloud-native engineering</div>
+          <h1 id="hero-title">Ravindra <em>Bhargava</em></h1>
+          <p className="hero-positioning">Cloud-Native Platform Engineering <span>|</span> DevSecOps <span>|</span> AI Infrastructure</p>
+          <p className="hero-credentials">IEEE Senior Member <span>|</span> Engineering Leader <span>|</span> Speaker <span>|</span> Technical Mentor</p>
+          <div className="hero-intro profile-intro">
+            <p>I build and improve cloud-native platforms, with a focus on Kubernetes, DevSecOps, infrastructure automation, and AI infrastructure. My work spans enterprise engineering, distributed systems, secure automation, and the challenges of running modern workloads at scale.</p>
+            <p>Outside my professional role, I contribute to the engineering community through technical speaking, scholarly peer review, hackathon participation, and mentoring future engineers.</p>
           </div>
-          <h1 id="hero-title">
-            Building the foundations for <em>what&apos;s next.</em>
-          </h1>
-          <p className="hero-intro">
-            I&apos;m Ravindra Bhargava, an experienced AI infrastructure and platform
-            engineering leader. I build secure, scalable cloud-native platforms,
-            operate NVIDIA H100 and A100 GPU workloads on Kubernetes, and create MCP
-            servers and automation for modern AI systems.
-          </p>
-          <a className="text-link" href="#focus">
-            Explore my areas of focus <ArrowIcon />
-          </a>
+          <Link className="text-link" href="/contributions">View technical contributions <span aria-hidden="true">→</span></Link>
         </section>
 
-        <section className="section section-tinted" id="focus" aria-labelledby="focus-title">
+        <section className="section section-tinted" id="contributions" aria-labelledby="selected-title">
           <div className="container">
-            <div className="section-heading split-heading" data-reveal>
-              <p className="section-label">Areas of focus</p>
-              <h2 id="focus-title">Engineering resilient systems at scale.</h2>
-            </div>
-            <div className="focus-list">
-              {focusAreas.map((area) => (
-                <article className="focus-item" data-reveal key={area.number}>
-                  <span className="item-number" aria-hidden="true">
-                    {area.number}
-                  </span>
-                  <h3>{area.title}</h3>
-                  <p>{area.description}</p>
-                </article>
-              ))}
+            <div className="section-heading split-heading" data-reveal><p className="section-label">Selected contributions</p><h2 id="selected-title">Work, documented with context.</h2></div>
+            <div className="selected-grid">
+              <article className="selected-card selected-card-featured" data-reveal><p className="topic-category">Automation · 2026</p><h3>AI Hackathon Operations Automation</h3><p>Registration, onboarding, and repository-provisioning automation supporting 27 recorded repository bindings across 25 teams.</p><p className="evidence-note"><strong>Evidence:</strong> local operational records; organizer-reported effort reduction is identified separately from independently verified results.</p><Link className="text-link" href="/contributions#hackathon-automation">Read the case study <span aria-hidden="true">→</span></Link></article>
+              <article className="selected-card" data-reveal><p className="topic-category">DevSecOps · In progress</p><h3>Vulnerability triage automation</h3><p>Open-source work exploring clearer classification and reconciliation of JFrog Xray and Wiz findings, with COPA-related integration work still in progress.</p><Link className="text-link" href="/contributions#devsecops">See current status <span aria-hidden="true">→</span></Link></article>
             </div>
           </div>
         </section>
 
-        <section className="section container" id="writing" aria-labelledby="writing-title">
-          <div className="section-heading writing-heading" data-reveal>
-            <div>
-              <p className="section-label">Writing</p>
-              <h2 id="writing-title">Notes from the field.</h2>
-            </div>
-            <p>
-              Future essays on the systems, practices, and tradeoffs behind AI
-              infrastructure, cloud platforms, and automation.
-            </p>
-          </div>
-          <div className="topic-grid">
-            {writingTopics.map((topic) => {
-              const cardContent = (
-                <>
-                  <p className="topic-category">{topic.category}</p>
-                  <h3>{topic.title}</h3>
-                  <p>{topic.description}</p>
-                  <span className="coming-soon">{topic.label}</span>
-                </>
-              );
-
-              return topic.href ? (
-                <Link
-                  className="topic-card"
-                  data-reveal
-                  href={topic.href}
-                  key={topic.title}
-                >
-                  {cardContent}
-                </Link>
-              ) : (
-                <article className="topic-card" data-reveal key={topic.title}>
-                  {cardContent}
-                </article>
-              );
-            })}
-          </div>
+        <section className="section container" id="explore" aria-labelledby="explore-title">
+          <div className="section-heading writing-heading" data-reveal><div><p className="section-label">Explore</p><h2 id="explore-title">A record of engineering and service.</h2></div><p>Technical work, public communication, professional recognition, and community contributions—presented with clear evidence status.</p></div>
+          <div className="portfolio-grid">{portfolioLinks.map((item) => <Link className="portfolio-link" href={item.href} key={item.title} data-reveal><span>{item.title}</span><small>{item.note}</small><b aria-hidden="true">↗</b></Link>)}</div>
         </section>
 
-        <section
-          className="section section-dark"
-          id="speaking"
-          aria-labelledby="speaking-title"
-        >
-          <div className="container">
-            <div className="section-heading split-heading" data-reveal>
-              <p className="section-label">Speaking &amp; community</p>
-              <h2 id="speaking-title">Sharing ideas. Supporting people.</h2>
-            </div>
-            <figure className="speaking-photo" data-reveal>
-              <div className="speaking-photo-frame">
-                <Image
-                  src={cncfSpeakingPhoto}
-                  alt="Ravindra Bhargava speaking at the Open Observability Summit and OTel Community Day"
-                  sizes="(max-width: 780px) calc(100vw - 2rem), min(1160px, calc(100vw - 3rem))"
-                  placeholder="blur"
-                />
-              </div>
-              <figcaption>
-                <span>From the stage</span>
-                Open Observability Summit &amp; OTel Community Day
-              </figcaption>
-            </figure>
-            <div className="community-list">
-              {communityItems.map((item) => (
-                <article className="community-item" data-reveal key={item.title}>
-                  <p className="community-type">{item.type}</p>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <section className="section section-tinted" id="focus" aria-labelledby="focus-title"><div className="container"><div className="section-heading split-heading" data-reveal><p className="section-label">Areas of focus</p><h2 id="focus-title">Engineering resilient systems at scale.</h2></div><div className="focus-list">{focusAreas.map(([number, title, description]) => <article className="focus-item" data-reveal key={number}><span className="item-number" aria-hidden="true">{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>
 
-        <section className="section container about" id="about" aria-labelledby="about-title">
-          <p className="section-label" data-reveal>About</p>
-          <div className="about-copy" data-reveal>
-            <h2 id="about-title">Technology should make hard things simpler.</h2>
-            <div>
-              <p>
-                I specialize in AI infrastructure, cloud platforms, and Kubernetes,
-                with hands-on experience managing NVIDIA H100 and A100 GPU workloads.
-                My focus is creating technical foundations that help teams move
-                quickly without compromising reliability, security, or trust.
-              </p>
-              <p>
-                This site is where I share practical lessons about Kubernetes,
-                DevSecOps, multi-cloud architecture, observability, GPU platform
-                operations, MCP server development, and automation at scale.
-              </p>
-            </div>
-          </div>
+        <section className="section container" id="tech-articles" aria-labelledby="tech-articles-title"><div className="section-heading writing-heading" data-reveal><div><p className="section-label">Tech articles</p><h2 id="tech-articles-title">Notes from the field.</h2></div><p>Practical perspectives on cloud platforms, automation, reliability, and infrastructure engineering.</p></div><div className="topic-grid">{articles.map((article) => <Link className="topic-card" data-reveal href={`/writing/${article.slug}`} key={article.slug}><p className="topic-category">{article.category}</p><h3>{article.title}</h3><p>{article.description}</p><span className="coming-soon">{article.published ? "Read article" : "Draft preview"}</span></Link>)}</div><Link className="text-link articles-all-link" href="/tech-articles">View all tech articles <span aria-hidden="true">→</span></Link></section>
+
+        <section className="section section-dark" id="speaking" aria-labelledby="speaking-title"><div className="container"><div className="section-heading split-heading" data-reveal><p className="section-label">Speaking</p><h2 id="speaking-title">Sharing ideas in public.</h2></div><figure className="speaking-photo" data-reveal><div className="speaking-photo-frame"><Image src={cncfSpeakingPhoto} alt="Ravindra Bhargava speaking at the Open Observability Summit and OTel Community Day" sizes="(max-width: 780px) calc(100vw - 2rem), min(1160px, calc(100vw - 3rem))" placeholder="blur" /></div><figcaption><span>From the stage</span>Open Observability Summit &amp; OTel Community Day</figcaption></figure></div></section>
+
+        <section className="section container profile-sections" id="about" aria-label="Professional profile">
+          <article id="research" data-reveal><p className="section-label">Research &amp; publications</p><h2>Evidence before claims.</h2><p>Current work examines reliable, auditable automation for community hackathon operations. Public outputs will be added as their status and supporting evidence are ready.</p></article>
+          <article id="recognition" data-reveal><p className="section-label">Recognition</p><h2>Professional standing.</h2><p>IEEE Senior Member and engineering leader with more than 14 years of experience across enterprise software, cloud-native infrastructure, and secure delivery.</p></article>
+          <article id="community" data-reveal><p className="section-label">Community &amp; mentorship</p><h2>Supporting future engineers.</h2><p>Technical mentorship includes AI4ALL participation, hackathon mentoring and judging, and practical guidance for emerging technologists.</p></article>
+          <article id="media" data-reveal><p className="section-label">Media &amp; interviews</p><h2>Public conversations.</h2><p>Verified interviews and media appearances will be collected here with direct source links.</p></article>
         </section>
       </main>
-
-      <footer>
-        <div className="container footer-inner">
-          <p>
-            <span className="footer-mark">RB</span>
-            Ravindra Bhargava
-          </p>
-          <a
-            href="https://github.com/ravindrabhargava"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub <span className="sr-only">(opens in a new tab)</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

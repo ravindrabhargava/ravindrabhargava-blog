@@ -65,7 +65,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             Ravindra Bhargava
           </Link>
           <nav aria-label="Article navigation">
-            <Link href="/#writing">Writing</Link>
+            <Link href="/tech-articles">Tech Articles</Link>
             <Link href="/#about">About</Link>
           </nav>
         </div>
@@ -74,8 +74,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <main className="article-main">
         <article className="article-shell">
           <header className="article-header">
-            <Link className="article-back-link" href="/#writing">
-              ← Back to writing
+            <Link className="article-back-link" href="/tech-articles">
+              ← Back to tech articles
             </Link>
             <p className="article-category">{article.category}</p>
             {!article.published && <p className="draft-banner">Local draft preview</p>}
@@ -94,8 +94,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
           <footer className="article-footer">
             <p>Written by Ravindra Bhargava.</p>
-            <Link className="text-link" href="/#writing">
-              More notes from the field
+            <Link className="text-link" href="/tech-articles">
+              More tech articles
             </Link>
           </footer>
         </article>
